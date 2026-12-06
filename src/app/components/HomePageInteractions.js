@@ -73,11 +73,29 @@ function createMapPopup(farm, latitude, longitude) {
 
 export function FarmCarousel({ farms }) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const touchStartX = useRef(null);
 
   function showSlide(offset) {
     setActiveIndex(
       (currentIndex) => (currentIndex + offset + farms.length) % farms.length,
     );
+  }
+
+  function handleTouchStart(event) {
+    touchStartX.current = event.touches[0].clientX;
+  }
+
+  function handleTouchEnd(event) {
+    if (touchStartX.current === null || farms.length < 2) {
+      return;
+    }
+
+    const distance = event.changedTouches[0].clientX - touchStartX.current;
+    touchStartX.current = null;
+
+    if (Math.abs(distance) > 40) {
+      showSlide(distance < 0 ? 1 : -1);
+    }
   }
 
   return (
@@ -87,6 +105,8 @@ export function FarmCarousel({ farms }) {
         id="news-carousel-track"
         className="carousel-track"
         aria-live="polite"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
       >
         {farms.length === 0 ? (
           <p className="empty-state">Featured farm stories will appear here.</p>
@@ -113,7 +133,7 @@ export function FarmCarousel({ farms }) {
                 </p>
                 <div className="news-footer">
                   <span className="farm-source">
-                    Source: <strong>{farm.name || "Sagana Farm"}</strong>
+                    {farm.location || farm.province || "Philippines"}
                   </span>
                   <Link
                     className="btn btn-sm btn-primary"
@@ -138,6 +158,20 @@ export function FarmCarousel({ farms }) {
         >
           &larr;
         </button>
+        {farms.length > 1 && (
+          <div className="carousel-dots">
+            {farms.map((farm, index) => (
+              <button
+                key={farm.id}
+                type="button"
+                className={`carousel-dot${index === activeIndex ? " is-active" : ""}`}
+                aria-label={`Go to story ${index + 1} of ${farms.length}`}
+                aria-current={index === activeIndex}
+                onClick={() => setActiveIndex(index)}
+              />
+            ))}
+          </div>
+        )}
         <button
           id="hero-next"
           className="carousel-btn next"

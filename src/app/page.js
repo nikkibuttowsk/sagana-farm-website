@@ -80,14 +80,32 @@ export default async function HomePage() {
         <section id="hero">
           <div className="hero-content">
             <p className="eyebrow">SAGANA: Fruit Farms PH</p>
-            <h1>Discover fresh farms near you</h1>
+            <h1>
+              Discover fresh farms
+              <br />
+              near you
+            </h1>
             <p>
-              Explore top farms in the Philippines and plan your perfect
-              farm getaway.
+              Explore top farms in the Philippines and plan your perfect farm
+              getaway.
             </p>
-            <a href="#suggested-farms" className="btn btn-secondary">
-              Explore farms
-            </a>
+            <Link
+              href="/farm"
+              className="btn btn-secondary btn-explore"
+              aria-label="Explore farms"
+            >
+              <span className="btn-label">Explore farms</span>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
+                <path
+                  d="M9 5l7 7-7 7"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </Link>
           </div>
 
           <FarmSearch id="hero-site-search" />
@@ -174,8 +192,8 @@ export default async function HomePage() {
                 width={96}
                 height={96}
               />
-             <h3>Julian Carlo Magbuhat</h3>
-             <p>UI/UX Designer</p>
+              <h3>Julian Carlo Magbuhat</h3>
+              <p>UI/UX Designer</p>
             </article>
             <article className="team-card">
               <Image
@@ -203,9 +221,7 @@ export default async function HomePage() {
               <div className="contact-methods">
                 <p>
                   <strong>Email:</strong>{" "}
-                  <a href="mailto:sagana077@gmail.com">
-                    sagana077@gmail.com
-                  </a>
+                  <a href="mailto:sagana077@gmail.com">sagana077@gmail.com</a>
                 </p>
                 <p>
                   <strong>Location:</strong> Metro Manila &amp; Calabarzon,
@@ -233,7 +249,9 @@ export default async function HomePage() {
                 <li>Share your farm location with visitors</li>
               </ul>
               <Link
-                href="/farm/register" className="btn btn-secondary btn-lg full-width">
+                href="/farm/register"
+                className="btn btn-secondary btn-lg full-width"
+              >
                 Register your farm now
               </Link>
             </aside>
