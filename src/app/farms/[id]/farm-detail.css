@@ -62,6 +62,7 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
     to { opacity: 0; transform: translateY(14px) scale(0.98); }
 }
 
+/* ---------- Left: photos / video ---------- */
 .farm-primary-content,
 .media-carousel-container { display: contents; }
 .carousel-wrapper {
@@ -96,7 +97,6 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
     to   { transform: scale(1); }
 }
 
-/* counter and the video label */
 .slide-counter,
 .slide-badge {
     position: absolute;
@@ -270,7 +270,6 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
     white-space: nowrap;
 }
 
-/* Location row: address, then the Directions link underneath */
 .info-list .loc-text { display: block; }
 .info-list .directions-link {
     display: inline-block;
@@ -302,7 +301,6 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
 .season-chips li::marker,
 .activity-tags li::marker { content: none; }
 
-/* harvest season months */
 .season-chips {
     display: grid;
     grid-template-columns: repeat(6, 1fr);
@@ -319,7 +317,6 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
 }
 .season-chips li.on { background: var(--color-secondary); color: var(--white); }
 
-/* activities */
 .activity-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .activity-tags li {
     padding: 0.35rem 0.8rem;
@@ -330,7 +327,6 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
     font-weight: 500;
 }
 
-/* buttons */
 .farm-page-container .btn {
     display: inline-block;
     padding: 0.6rem 1.4rem;
@@ -393,6 +389,7 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
 }
 .chat-input-form .btn { padding: 0.6rem 1.1rem; }
 
+/* bottom bar: price + Book now */
 .farm-cta-bar {
     display: flex;
     align-items: center;
@@ -417,23 +414,46 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
 .farm-cta-bar .price span { font-size: 0.82rem; font-weight: 400; color: var(--muted); }
 .farm-cta-bar .btn { padding: 0.75rem 2rem; }
 
+/* ---------- Tablets / phones: floating card ---------- */
 @media (max-width: 900px) {
     .farm-page-container {
-        inset: 0;
-        width: 100%;
-        height: 100%;
+        --header-h: 7rem;
+        --media-h: 220px;
+        inset: auto;
+        top: calc(var(--header-h) + 0.75rem);
+        bottom: 0.75rem;
+        left: 0.75rem;
+        right: 0.75rem;
+        width: auto;
+        max-width: 600px;
+        height: auto;
+        margin: 0 auto;
         grid-template-columns: 1fr;
-        grid-template-rows: 280px minmax(0, 1fr);
-        border-radius: 0;
-        box-shadow: none;
+        grid-template-rows: var(--media-h) minmax(0, 1fr);
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 0 0 100vmax rgba(20, 38, 27, 0.45), 0 16px 40px rgba(20, 38, 27, 0.25);
     }
-    .carousel-wrapper { bottom: auto; width: 100%; height: 280px; border-radius: 0; }
-    .farm-info-sidebar { grid-column: 1; grid-row: 2; border-radius: 0; }
-    .sidebar-card { padding: 1.25rem 1.25rem 1rem; }
-    .sidebar-card h1 { margin-right: 0; }
-    .farm-cta-bar { padding: 0.85rem 1.25rem; }
+    .carousel-wrapper {
+        bottom: auto;
+        width: 100%;
+        height: var(--media-h);
+        border-radius: 20px 20px 0 0;
+    }
+    .farm-info-sidebar { grid-column: 1; grid-row: 2; border-radius: 0 0 20px 20px; }
+    .sidebar-card { padding: 1rem 1rem 0.75rem; }
+    .sidebar-card h1 { margin-right: 0; font-size: 1.35rem; }
+    .farm-cta-bar { padding: 0.7rem 1rem; }
+    .farm-cta-bar .btn { padding: 0.65rem 1.4rem; }
     .farm-type { margin-right: 0; }
-    .farm-close { background: rgba(255, 255, 255, 0.9); }
+
+    .farm-close {
+        top: 0.6rem;
+        right: 0.6rem;
+        width: 34px;
+        height: 34px;
+        background: rgba(255, 255, 255, 0.92);
+    }
 
     .farm-nav { display: none; }
 
@@ -441,42 +461,68 @@ html.farm-open .farm-page-container.closing { animation: farmClose 0.25s ease fo
         display: flex;
         justify-content: space-between;
         gap: 0.5rem;
-        margin-bottom: 1rem;
+        margin-bottom: 0.75rem;
     }
     .farm-switch-row button {
-        padding: 0.4rem 0.9rem;
+        padding: 0.35rem 0.8rem;
         border: 1px solid var(--border);
         border-radius: 999px;
         background: var(--white);
         color: var(--color-primary);
-        font-size: 0.78rem;
+        font-size: 0.76rem;
         font-weight: 700;
         cursor: pointer;
     }
     .farm-switch-row button:active { background: var(--color-tertiary); }
 
-    .media-arrow { top: 140px; width: 34px; height: 34px; }
-    .media-arrow.prev { left: 0.6rem; }
-    .media-arrow.next { left: auto; right: 0.6rem; }
+    .media-arrow {
+        top: calc(var(--media-h) / 2);
+        width: 30px;
+        height: 30px;
+        font-size: 0.85rem;
+    }
+    .media-arrow.prev { left: 0.5rem; }
+    .media-arrow.next { left: auto; right: 0.5rem; }
 
     .farm-page-container .carousel-dots {
         left: 50%;
         bottom: auto;
-        top: 280px;
-        margin-top: -2.6rem;
+        top: var(--media-h);
+        margin-top: -2.4rem;
+        padding: 0.35rem 0.65rem;
     }
     .farm-page-container:has(.carousel-slide.active[data-type="video"]) .carousel-dots,
     .farm-page-container:has(.carousel-slide.active[data-type="youtube"]) .carousel-dots {
         bottom: auto;
-        top: 280px;
-        margin-top: -6rem;
+        top: var(--media-h);
+        margin-top: -5.6rem;
     }
 
-    .slide-counter { left: 0.75rem; top: 0.75rem; }
-    .slide-badge { top: 0.75rem; right: 3.6rem; }
+    .slide-counter { left: 0.6rem; top: 0.6rem; }
+    .slide-badge { top: 0.6rem; right: 3.2rem; }
 }
+
+@media (max-width: 768px) {
+    .farm-page-container { --header-h: 3.75rem; }
+}
+
+@media (max-width: 600px) {
+    .farm-page-container { --header-h: 3.5rem; }
+}
+
 @media (max-width: 420px) {
-    .season-chips { grid-template-columns: repeat(4, 1fr); }
+    .farm-page-container {
+        --media-h: 190px;
+        left: 0.5rem;
+        right: 0.5rem;
+        bottom: 0.5rem;
+        top: calc(var(--header-h) + 0.5rem);
+        border-radius: 18px;
+    }
+    .carousel-wrapper { border-radius: 18px 18px 0 0; }
+    .farm-info-sidebar { border-radius: 0 0 18px 18px; }
+    .season-chips { grid-template-columns: repeat(2, 1fr); gap: 0.4rem 0.5rem; }
+    .season-chips li { padding: 0.4rem 0; font-size: 0.78rem; }
     .info-list { grid-template-columns: 4.75rem 1fr; }
 }
 

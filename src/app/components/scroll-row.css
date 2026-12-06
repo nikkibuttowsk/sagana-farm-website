@@ -18,3 +18,20 @@
 .scroll-arrow.right { right: 0.25rem; }
 .scroll-arrow.left { left: 0.25rem; }
 .scroll-arrow:hover { background: var(--color-tertiary, #dcebd5); }
+
+@media (max-width: 600px) {
+  .scroll-arrow {
+    width: 1.9rem;
+    height: 1.9rem;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+    opacity: 0.92;
+  }
+  .scroll-arrow::after {
+    content: "";
+    position: absolute;
+    inset: -0.45rem;
+  }
+  .scroll-arrow.right { right: 0.1rem; }
+  .scroll-arrow.left { left: 0.1rem; }
+}

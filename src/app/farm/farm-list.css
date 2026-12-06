@@ -1,5 +1,5 @@
 body:has(.farm-list-container) { background: var(--white); }
-.farm-list-container { display: block; flex: 1; width: 100%; }
+.farm-list-container { display: block; flex: 1; width: 100%; background: var(--white); }
 
 /* ---------- Page title ---------- */
 .farm-list-container .page-title-banner {
@@ -30,9 +30,9 @@ body:has(.farm-list-container) { background: var(--white); }
   text-decoration: underline;
 }
 
-/* ---------- Sections ---------- */
-.farm-list-container .farm-group-section { padding: 3rem 1.5rem; }
-.farm-list-container .farm-group-section.band { background: var(--surface); }
+/* ---------- Sections  ---------- */
+.farm-list-container .farm-group-section { padding: 3rem 1.5rem; background: var(--white); }
+.farm-list-container .farm-group-section.band { background: var(--white); }
 .farm-list-container .section-header {
   display: flex;
   flex-wrap: wrap;
@@ -57,9 +57,7 @@ body:has(.farm-list-container) { background: var(--white); }
   border: 1px dashed var(--border);
   border-radius: var(--radius);
 }
-.farm-list-container .band .empty-row { background: var(--white); }
 
-/* ---------- Card basics ---------- */
 .farm-list-container .farm-card {
   overflow: hidden;
   background: var(--white);
@@ -84,7 +82,6 @@ body:has(.farm-list-container) { background: var(--white); }
   font-weight: 700;
 }
 
-/* ---------- Popular: white cards, 4 across ---------- */
 .farm-list-container .farm-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -92,7 +89,6 @@ body:has(.farm-list-container) { background: var(--white); }
 }
 .farm-list-container .farm-grid .card-media { height: 170px; }
 
-/* ---------- Season rows: photo cards, scroll sideways ---------- */
 .farm-list-container .season-row {
   display: flex;
   gap: 1.25rem;
@@ -133,24 +129,6 @@ body:has(.farm-list-container) { background: var(--white); }
   color: var(--muted);
 }
 
-
-/* ---------- Responsive ---------- */
-@media (max-width: 1100px) {
-  .farm-list-container .farm-grid { grid-template-columns: repeat(3, 1fr); }
-  .farm-list-container .season-row .farm-card { flex-basis: calc((100% - 2.5rem) / 3); }
-}
-@media (max-width: 800px) {
-  .farm-list-container .farm-grid { grid-template-columns: repeat(2, 1fr); }
-  .farm-list-container .season-row .farm-card { flex-basis: 46%; }
-}
-@media (max-width: 520px) {
-  .farm-list-container .farm-group-section { padding: 2.25rem 1rem; }
-  .farm-list-container .farm-grid { grid-template-columns: 1fr; }
-  .farm-list-container .season-row .farm-card { flex-basis: 78%; }
-}
-
-/* ---------- Scrollable single rows ---------- */
-
 .farm-list-container .farm-row {
   display: flex;
   gap: 1.25rem;
@@ -167,13 +145,68 @@ body:has(.farm-list-container) { background: var(--white); }
 }
 .farm-list-container .farm-row .card-media { height: 170px; }
 
-
+/* ---------- Responsive ---------- */
 @media (max-width: 1100px) {
+  .farm-list-container .farm-grid { grid-template-columns: repeat(3, 1fr); }
+  .farm-list-container .season-row .farm-card,
   .farm-list-container .farm-row .farm-card { flex-basis: calc((100% - 2.5rem) / 3); }
 }
+
 @media (max-width: 800px) {
+  .farm-list-container .page-title-banner { padding: 2.5rem 1.25rem 2rem; }
+  .farm-list-container .farm-group-section { padding: 2.25rem 1.25rem; }
+  .farm-list-container .farm-grid { grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+  .farm-list-container .farm-grid .card-media,
+  .farm-list-container .farm-row .card-media { height: 140px; }
+  .farm-list-container .season-row .farm-card { height: 170px; }
+  .farm-list-container .season-row .farm-card,
   .farm-list-container .farm-row .farm-card { flex-basis: 46%; }
 }
+
 @media (max-width: 520px) {
-  .farm-list-container .farm-row .farm-card { flex-basis: 78%; }
+  .farm-list-container .page-title-banner { padding: 1.75rem 1rem 1.25rem; }
+  .farm-list-container .page-title-banner h1 { font-size: 1.6rem; margin-bottom: 0.35rem; }
+  .farm-list-container .page-title-banner p { font-size: 0.9rem; }
+  .farm-list-container .search-note { margin-top: 0.75rem; font-size: 0.88rem; }
+
+  .farm-list-container .farm-group-section { padding: 1.5rem 1rem; }
+  .farm-list-container .section-header { margin-bottom: 0.85rem; }
+  .farm-list-container .section-header h2 { font-size: 1.25rem; }
+  .farm-list-container .section-sub { font-size: 0.85rem; }
+  .farm-list-container .empty-row { padding: 1rem; font-size: 0.88rem; }
+
+  .farm-list-container .farm-grid { grid-template-columns: 1fr; gap: 0.7rem; }
+  .farm-list-container .farm-grid .farm-card > a {
+    display: grid;
+    grid-template-columns: 6.25rem minmax(0, 1fr);
+    align-items: stretch;
+  }
+  .farm-list-container .farm-grid .card-media { height: auto; min-height: 6.25rem; }
+  .farm-list-container .farm-grid .card-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    padding: 0.65rem 0.8rem;
+  }
+  .farm-list-container .farm-grid .card-info h3 { font-size: 0.98rem; }
+  .farm-list-container .farm-grid .card-info .location { margin-bottom: 0.35rem; font-size: 0.8rem; }
+  .farm-list-container .farm-grid .card-info .tag {
+    align-self: flex-start;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+  }
+
+  .farm-list-container .season-row,
+  .farm-list-container .farm-row { gap: 0.75rem; padding-bottom: 0.75rem; }
+  .farm-list-container .season-row .farm-card { height: 150px; min-width: 200px; }
+  .farm-list-container .farm-row .farm-card { min-width: 200px; }
+  .farm-list-container .season-row .farm-card,
+  .farm-list-container .farm-row .farm-card { flex-basis: 68%; }
+  .farm-list-container .farm-row .card-media { height: 120px; }
+  .farm-list-container .farm-row .card-info { padding: 0.7rem 0.85rem 0.85rem; }
+  .farm-list-container .farm-row .card-info h3 { font-size: 1rem; }
+  .farm-list-container .season-row .card-info { left: 0.45rem; right: 0.45rem; bottom: 0.45rem; padding: 0.5rem 0.7rem; }
 }
