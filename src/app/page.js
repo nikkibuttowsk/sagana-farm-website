@@ -80,11 +80,7 @@ export default async function HomePage() {
         <section id="hero">
           <div className="hero-content">
             <p className="eyebrow">SAGANA: Fruit Farms PH</p>
-            <h1>
-              Discover fresh farms
-              <br />
-              near you
-            </h1>
+            <h1>Discover fresh farms near you</h1>
             <p>
               Explore top farms in the Philippines and plan your perfect farm
               getaway.
@@ -127,12 +123,6 @@ export default async function HomePage() {
 
           <div style={{ marginTop: "3rem" }}>
             <NearbyFarmsSection farms={farms} radiusKm={100} />
-          </div>
-
-          <div className="view-all-container">
-            <Link href="/farm" className="btn btn-primary btn-lg">
-              Browse all farms in PH
-            </Link>
           </div>
         </section>
 

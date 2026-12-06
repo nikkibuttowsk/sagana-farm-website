@@ -144,16 +144,16 @@
 }
 #sagana-homepage .carousel-badge {
   position: absolute;
-  top: -2.9rem;
+  top: -3.9rem;
   left: 0;
   z-index: 3;
   margin: 0;
   background: none;
   padding: 0;
   border-radius: 0;
-  color: var(--white);
-  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35);
-  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  color: var(--color-primary);
+  text-shadow: 0 1px 12px rgba(255, 255, 255, 0.85);
+  font-size: clamp(1.3rem, 2.4vw, 1.65rem);
   font-weight: 600;
   letter-spacing: 0.02em;
   text-transform: none;
@@ -524,7 +524,7 @@
   padding: clamp(1.25rem, 3vw, 2rem);
   border: 1px solid transparent;
   border-radius: 1rem;
-  background: var(--color-primary-dark);
+  background: var(--color-primary);
   color: var(--white);
   box-shadow: var(--shadow-md);
 }
@@ -579,8 +579,23 @@
 @media (max-width: 600px) {
   #sagana-homepage { --page-padding: 1rem; }
 
-  #sagana-homepage #hero { padding: 2rem var(--page-padding) 1.75rem; }
-  #sagana-homepage #hero::before { height: 360px; }
+  #sagana-homepage #hero {
+    padding: 4.5rem var(--page-padding) 1.75rem;
+    border: 0;
+    box-shadow: none;
+  }
+  #sagana-homepage #hero::before {
+    height: 360px;
+    background:
+      linear-gradient(to bottom,
+        rgba(255, 255, 255, 0.92) 0%,
+        rgba(255, 255, 255, 0.55) 28%,
+        rgba(255, 255, 255, 0.10) 52%,
+        #ffffff 88%,
+        #ffffff 100%),
+      var(--hero-image) center 55% / cover no-repeat,
+      #ffffff;
+  }
   #sagana-homepage .hero-content h1 {
     max-width: none;
     margin-bottom: 1rem;
@@ -608,16 +623,23 @@
 
   #sagana-homepage #hero > .news-carousel,
   #sagana-homepage #hero > .carousel {
-    margin-top: 4.25rem;
+    margin-top: 7.5rem;
+    padding-top: 0;
+    border: 0 !important;
+    box-shadow: none !important;
     clip-path: none;
   }
+
   #sagana-homepage .carousel-badge {
-    top: -2.7rem;
+    position: static;
+    display: block;
+    margin: 0 0 0.75rem;
     font-size: 1.2rem;
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--white);
+    color: var(--color-primary);
+    text-shadow: none;
   }
   #sagana-homepage .slide,
   #sagana-homepage .news-slide {
