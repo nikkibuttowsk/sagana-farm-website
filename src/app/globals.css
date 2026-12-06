@@ -14,22 +14,13 @@
   --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.08);
   --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.1);
   --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-  html {
-    color-scheme: dark;
-  }
+  --foreground: #1f2a22;
 }
 
 html {
   height: 100%;
-  scroll-padding-top: 96px; 
+  scroll-padding-top: 96px;
+  color-scheme: light;
 }
 
 html,

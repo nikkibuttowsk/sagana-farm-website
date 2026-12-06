@@ -552,6 +552,13 @@
   font-weight: 800;
 }
 #sagana-homepage .full-width { width: 100%; }
+#sagana-homepage .owner-cta-card .btn {
+  color: var(--white);
+  background: var(--color-secondary);
+}
+#sagana-homepage .owner-cta-card .btn:hover {
+  background: #3b8250;
+}
 
 @media (max-width: 1100px) {
   #sagana-homepage .farm-row .farm-card { flex-basis: calc((100% - 2.5rem) / 3); }
