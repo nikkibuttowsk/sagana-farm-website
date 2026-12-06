@@ -30,7 +30,10 @@ body:has(.farm-list-container) { background: var(--white); }
   text-decoration: underline;
 }
 
-/* ---------- Sections  ---------- */
+/* ---------- Mobile search under the title ---------- */
+.farm-list-container .mobile-search { display: none; }
+
+/* ---------- Sections ---------- */
 .farm-list-container .farm-group-section { padding: 3rem 1.5rem; background: var(--white); }
 .farm-list-container .farm-group-section.band { background: var(--white); }
 .farm-list-container .section-header {
@@ -161,6 +164,28 @@ body:has(.farm-list-container) { background: var(--white); }
   .farm-list-container .season-row .farm-card { height: 170px; }
   .farm-list-container .season-row .farm-card,
   .farm-list-container .farm-row .farm-card { flex-basis: 46%; }
+}
+
+@media (max-width: 600px) {
+  .farm-list-container .mobile-search {
+    display: block;
+    max-width: 19rem;
+    margin: 0.85rem auto 0;
+  }
+  .farm-list-container .mobile-search form {
+    padding: 0.15rem 0.2rem 0.15rem 0.85rem;
+    background: var(--white);
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .farm-list-container .mobile-search input[type="search"] {
+    font-size: 16px;
+    padding: 0.35rem 0;
+  }
+  .farm-list-container .mobile-search button {
+    padding: 0.4rem 0.9rem;
+    font-size: 0.78rem;
+  }
 }
 
 @media (max-width: 520px) {

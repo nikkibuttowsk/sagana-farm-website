@@ -85,6 +85,21 @@ export default async function FarmPage({ searchParams }) {
             Find harvest locations across the Philippines best suited for your
             schedule and season.
           </p>
+
+          <search className="mobile-search">
+            <form action="/farm" method="get" role="search">
+              <label htmlFor="farm-page-search">Search farms</label>
+              <input
+                id="farm-page-search"
+                name="q"
+                type="search"
+                defaultValue={query}
+                placeholder="Fruit, farm name, or province"
+              />
+              <button type="submit">Search</button>
+            </form>
+          </search>
+
           {query && (
             <p className="search-note">
               Search results for <strong>{query}</strong>
