@@ -151,7 +151,8 @@
   background: none;
   padding: 0;
   border-radius: 0;
-  color: var(--color-primary);
+  color: var(--white);
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.55), 0 0 14px rgba(0, 0, 0, 0.35);
   font-size: clamp(1.1rem, 2vw, 1.4rem);
   font-weight: 600;
   letter-spacing: 0.02em;
@@ -587,14 +588,7 @@
   }
   #sagana-homepage .hero-content > p:not(.eyebrow) { display: none; }
   #sagana-homepage .hero-content .btn { margin-bottom: 1rem; }
-  #sagana-homepage .hero-content .btn-label { display: none; }
-  #sagana-homepage .hero-content .btn-explore {
-    display: inline-flex;
-    width: 2.1rem;
-    min-height: 2.1rem;
-    padding: 0;
-  }
-  #sagana-homepage .hero-content .btn-explore svg { width: 14px; height: 14px; }
+  #sagana-homepage .hero-content .btn-explore { display: none; }
   #sagana-homepage .btn-lg { min-height: 2.6rem; padding: 0.6rem 1.2rem; font-size: 0.92rem; }
   #sagana-homepage #hero > search form {
     min-height: 0;
@@ -623,7 +617,7 @@
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
-    color: var(--color-primary);
+    color: var(--white);
   }
   #sagana-homepage .slide,
   #sagana-homepage .news-slide {
