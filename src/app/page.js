@@ -77,10 +77,14 @@ export default async function HomePage() {
       <SiteHeader />
 
       <main id="main-content">
-        <section id="hero">
+<section id="hero">
           <div className="hero-content">
             <p className="eyebrow">SAGANA: Fruit Farms PH</p>
-            <h1>Discover fresh farms near you</h1>
+            <h1>
+              Discover fresh farms
+              <br />
+              near you
+            </h1>
             <p>
               Explore top farms in the Philippines and plan your perfect farm
               getaway.
@@ -91,16 +95,6 @@ export default async function HomePage() {
               aria-label="Explore farms"
             >
               <span className="btn-label">Explore farms</span>
-              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true">
-                <path
-                  d="M9 5l7 7-7 7"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2.6"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                />
-              </svg>
             </Link>
           </div>
 
